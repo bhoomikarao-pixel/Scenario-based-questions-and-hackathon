@@ -1,0 +1,93 @@
+//Blood donor finder//
+
+#include <stdio.h>
+#include <string.h>
+
+struct Donor {
+    char name[30];
+    int age;
+    char group[5];
+};
+
+int main() {
+    struct Donor d[50];
+    int choice, count = 0, i, found;
+    char search[5];
+
+    while (1) {
+        printf("\n===== BLOODLINK =====\n");
+        printf("1. Register Donor\n");
+        printf("2. Search Donor\n");
+        printf("3. Display All Donors\n");
+        printf("4. Exit\n");
+
+        printf("Enter your choice: ");
+        scanf("%d", &choice);
+
+        switch (choice) {
+
+            case 1:
+                if (count >= 50) {
+                    printf("Donor limit reached!\n");
+                    break;
+                }
+
+                printf("Enter donor name: ");
+                scanf(" %29[^\n]", d[count].name);
+
+                printf("Enter age: ");
+                scanf("%d", &d[count].age);
+
+                printf("Enter blood group: ");
+                scanf("%4s", d[count].group);
+
+                if (d[count].age < 18 || d[count].age > 65) {
+                    printf("Age outside this demo's eligibility range!\n");
+                    break;
+                }
+
+                count++;
+                printf("Donor registered successfully!\n");
+                break;
+
+            case 2:
+                printf("Enter blood group to search: ");
+                scanf("%4s", search);
+
+                found = 0;
+
+                for (i = 0; i < count; i++) {
+                    if (strcmp(d[i].group, search) == 0) {
+                        printf("\nDonor Found!\n");
+                        printf("Name: %s\n", d[i].name);
+                        printf("Age: %d\n", d[i].age);
+                        printf("Blood Group: %s\n", d[i].group);
+                        found = 1;
+                    }
+                }
+
+                if (found == 0)
+                    printf("No matching donor found!\n");
+                break;
+
+            case 3:
+                if (count == 0) {
+                    printf("No donors registered yet!\n");
+                } else {
+                    for (i = 0; i < count; i++) {
+                        printf("\nName: %s\n", d[i].name);
+                        printf("Age: %d\n", d[i].age);
+                        printf("Blood Group: %s\n", d[i].group);
+                    }
+                }
+                break;
+
+            case 4:
+                printf("Thank you for using BloodLink!\n");
+                return 0;
+
+            default:
+                printf("Invalid choice! Try again.\n");
+        }
+    }
+}
